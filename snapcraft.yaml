@@ -1,6 +1,6 @@
 name: meganimus
 base: core24
-version: '10.0'
+version: '11.0'
 adopt-info: meganimus-app
 platforms:
   amd64:
@@ -17,7 +17,7 @@ apps:
     environment:
       HOME: $SNAP_USER_COMMON
       QT_QPA_PLATFORMTHEME: xdgdesktopportal
-      PYTHONPATH: $SNAP/kf6/usr/lib/python3/dist-packages:$SNAP/usr/lib/python3/dist-packages:$SNAP/lib/python3.12/site-packages
+      PYTHONPATH: $SNAP/kf6/usr/lib/python3/dist-packages
     extensions: [kde-neon-6]
     plugs:
       - home
@@ -31,10 +31,3 @@ parts:
     parse-info: [metainfo/io.github.kyuyrii.meganimus.metainfo.xml]
     make-parameters:
       - PREFIX=/usr
-
-  qtawesome:
-    plugin: python
-    source: .
-    python-packages:
-      - qtawesome
-    prime: [lib/python3.12/site-packages]
