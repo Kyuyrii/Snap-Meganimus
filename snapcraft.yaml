@@ -1,13 +1,13 @@
 name: meganimus
 base: core24
-version: '11.0'
+version: '12.0'
 adopt-info: meganimus-app
 platforms:
   amd64:
   arm64:
 grade: stable
 confinement: strict
-icon: io.github.kyuyrii.meganimus.png
+icon: io.github.kyuyrii.meganimus.svg
 
 apps:
   meganimus:
@@ -24,7 +24,33 @@ apps:
       - removable-media
 
 parts:
+  innoextract:
+    plugin: cmake
+    source: https://github.com/crazy-max/innoextract.git
+    source-tag: v1.13.0
+    build-packages:
+      - liblzma-dev
+      - libboost-dev
+      - libboost-iostreams-dev
+      - libboost-filesystem-dev
+      - libboost-date-time-dev
+      - libboost-program-options-dev
+    stage-packages:
+      - libboost-iostreams1.83.0
+      - libboost-program-options1.83.0
+    cmake-parameters:
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DUSE_LZMA=ON
+      - -DBUILD_DECRYPTION=ON
+      - -DSTRICT_USE=ON
+    prime:
+      - usr/bin/innoextract
+      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/libboost_iostreams.so*
+      - usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/libboost_program_options.so*
+
   meganimus-app:
+    after: [innoextract]
     plugin: make
     source: https://github.com/Kyuyrii/Meganimus.git
     source-tag: $SNAPCRAFT_PROJECT_VERSION
