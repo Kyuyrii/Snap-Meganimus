@@ -1,6 +1,6 @@
 name: meganimus
 base: core24
-version: '12.0'
+version: '13.0'
 adopt-info: meganimus-app
 platforms:
   amd64:
